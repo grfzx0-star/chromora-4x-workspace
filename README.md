@@ -15,6 +15,18 @@ It provides independent panes, quick assistant switching, focus mode, editable U
 
 ---
 
+## Screenshots & Preview
+
+The following screenshots show the Chromora 4X workspace interface and its development views.
+
+| Preview 1 | Preview 2 | Preview 3 |
+|---|---|---|
+| ![Chromora 4X screenshot 1](Screenshot%202026-12-14%20091616.png) | ![Chromora 4X screenshot 2](Screenshot%202026-12-14%20091653.png) | ![Chromora 4X screenshot 3](Screenshot%202026-12-14%20093904.png) |
+| ![Chromora 4X screenshot 4](Screenshot%202026-12-14%20094038.png) | ![Chromora 4X screenshot 5](Screenshot%202026-12-14%20094215.png) | ![Chromora 4X screenshot 6](Screenshot%202026-12-14%20094429.png) |
+| ![Chromora 4X screenshot 7](Screenshot%202026-12-14%20104123.png) | ![Chromora 4X screenshot 8](Screenshot%202026-12-14%20110207.png) | ![Chromora 4X screenshot 9](Screenshot%202026-12-14%20113921.png) |
+
+---
+
 ## Workspace Layout
 
 ```text
