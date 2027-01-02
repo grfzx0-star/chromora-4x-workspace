@@ -2,6 +2,8 @@
 
 ![Project identity](assets/repository-identity.svg)
 
+![stars](docs/badges/stars.svg) ![forks](docs/badges/forks.svg)
+
 [![Platform](https://img.shields.io/badge/Platform-Google%20Chrome-4285F4?logo=googlechrome&logoColor=white)](https://www.google.com/chrome/)
 [![Manifest](https://img.shields.io/badge/Manifest-V3-brightgreen)](https://developer.chrome.com/docs/extensions/develop/)
 [![Layout](https://img.shields.io/badge/Layout-2%C3%972%20Workspace-7C3AED)](#workspace-layout)

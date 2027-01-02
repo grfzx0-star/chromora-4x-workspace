@@ -1,0 +1,7 @@
+# Line endings: keep LF in the repository and on checkout, so SHA-256 hashes stay stable
+# across Windows and Linux clones (the audit baseline is defined on the raw bytes).
+* text=auto eol=lf
+
+# Binary assets — never convert
+*.png binary
+*.woff2 binary

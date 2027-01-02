@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="20" viewBox="0 0 80 20" role="img" aria-label="forks: 0">
+  <title>forks: 0</title>
+  <clipPath id="r"><rect width="80" height="20" rx="3"/></clipPath>
+  <g clip-path="url(#r)">
+    <rect width="46" height="20" fill="#1f2937"/>
+    <rect x="46" width="34" height="20" fill="#818CF8"/>
+  </g>
+  <g fill="#ffffff" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="10" text-anchor="middle">
+    <text x="23" y="14">forks</text>
+    <text x="63" y="14" font-weight="bold">0</text>
+  </g>
+</svg>
