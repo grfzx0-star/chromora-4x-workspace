@@ -8,31 +8,57 @@ on:
 permissions:
   contents: write
 
+# This repository uses the SHA-256 object format, which actions/checkout cannot fetch yet
+# ("mismatched algorithms: client sha1; server sha256"). The badges are therefore written
+# straight through the GitHub Contents API instead of a git clone.
 jobs:
   badges:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-
-      - name: Regenerate SVG badges
+      - name: Regenerate the two badges through the Contents API
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: node scripts/update-badges.mjs
-
-      - name: Commit when the numbers changed
         run: |
-          if [ -n "$(git status --porcelain docs/badges)" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add docs/badges
-            git commit -m "chore: update badges"
-            git push
-          else
-            echo "badges unchanged"
-          fi
+          set -euo pipefail
+          REPO="${GITHUB_REPOSITORY}"
+          AUTH=(-H "Authorization: Bearer ${GITHUB_TOKEN}" -H "Accept: application/vnd.github+json")
+
+          data=$(curl -sS "${AUTH[@]}" "https://api.github.com/repos/${REPO}")
+          stars=$(echo "$data" | jq -r '.stargazers_count // 0')
+          forks=$(echo "$data" | jq -r '.forks_count // 0')
+          echo "stars=${stars} forks=${forks}"
+
+          make_svg() {
+            local label="$1" value="$2" color="$3"
+            local shown="$value"
+            if [ "${#value}" -gt 5 ]; then shown="$((value / 1000))k"; fi
+            cat <<EOF
+          <svg xmlns="http://www.w3.org/2000/svg" width="80" height="20" viewBox="0 0 80 20" role="img" aria-label="${label}: ${value}">
+            <title>${label}: ${value}</title>
+            <clipPath id="r"><rect width="80" height="20" rx="3"/></clipPath>
+            <g clip-path="url(#r)">
+              <rect width="46" height="20" fill="#1f2937"/>
+              <rect x="46" width="34" height="20" fill="${color}"/>
+            </g>
+            <g fill="#ffffff" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="10" text-anchor="middle">
+              <text x="23" y="14">${label}</text>
+              <text x="63" y="14" font-weight="bold">${shown}</text>
+            </g>
+          </svg>
+          EOF
+          }
+
+          put_file() {
+            local path="$1" content="$2"
+            local b64 sha body
+            b64=$(printf '%s' "$content" | base64 -w0)
+            sha=$(curl -sS "${AUTH[@]}" "https://api.github.com/repos/${REPO}/contents/${path}" | jq -r '.sha // empty')
+            body=$(jq -n --arg msg "chore: update badges" --arg c "$b64" --arg sha "$sha" \
+              '{message: $msg, content: $c} + (if $sha != "" then {sha: $sha} else {} end)')
+            curl -sS -X PUT "${AUTH[@]}" -d "$body" \
+              "https://api.github.com/repos/${REPO}/contents/$(printf '%s' "$path" | sed 's|/|%2F|g')" \
+              | jq -r 'if .content.path then "updated " + .content.path else (.message // "unknown response") end'
+          }
+
+          put_file "docs/badges/stars.svg" "$(make_svg stars "$stars" "#10B981")"
+          put_file "docs/badges/forks.svg" "$(make_svg forks "$forks" "#818CF8")"
